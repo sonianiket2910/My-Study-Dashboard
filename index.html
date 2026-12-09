@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Study Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <h1>My Study Dashboard</h1>
+  <p id="todayText"></p>
+</header>
+
+<main>
+
+  <section class="stats">
+    <div class="stat"><span id="statTotal">0</span><small>Total tasks</small></div>
+    <div class="stat"><span id="statDone">0</span><small>Completed</small></div>
+    <div class="stat"><span id="statPending">0</span><small>Pending</small></div>
+    <div class="stat progress-box">
+      <span id="statPercent">0%</span><small>Progress</small>
+      <div class="bar"><div id="barFill"></div></div>
+    </div>
+  </section>
+
+  <div class="layout">
+    <section class="box tasks-box">
+      <h2>Tasks</h2>
+
+      <form id="taskForm" class="form-row">
+        <input type="text" id="taskTitle" placeholder="What do you need to do?" required>
+        <input type="text" id="taskSubject" placeholder="Subject (e.g. Maths)">
+        <input type="date" id="taskDue">
+        <select id="taskPriority">
+          <option value="low">Low</option>
+          <option value="medium" selected>Medium</option>
+          <option value="high">High</option>
+        </select>
+        <button type="submit" id="taskBtn">Add task</button>
+        <button type="button" id="taskCancel" class="grey hidden">Cancel</button>
+      </form>
+
+      <div class="tools">
+        <input type="search" id="searchBox" placeholder="Search tasks...">
+        <div class="filters" id="filters">
+          <button data-f="all" class="active">All</button>
+          <button data-f="pending">Pending</button>
+          <button data-f="completed">Completed</button>
+          <button data-f="overdue">Overdue</button>
+        </div>
+      </div>
+
+      <ul id="taskList" class="list"></ul>
+    </section>
+    <div class="side">
+
+      <section class="box">
+        <h2>Today's goals <small id="goalCount"></small></h2>
+        <form id="goalForm" class="form-row">
+          <input type="text" id="goalInput" placeholder="Add a goal for today" required>
+          <button type="submit">Add</button>
+        </form>
+        <ul id="goalList" class="list"></ul>
+      </section>
+
+      <section class="box">
+        <h2>Upcoming deadlines</h2>
+        <ul id="deadlineList" class="list"></ul>
+      </section>
+
+      <section class="box">
+        <h2>Notes</h2>
+        <form id="noteForm">
+          <input type="text" id="noteTitle" placeholder="Note title" required>
+          <textarea id="noteBody" rows="3" placeholder="Write something..."></textarea>
+          <div class="form-row">
+            <button type="submit" id="noteBtn">Save note</button>
+            <button type="button" id="noteCancel" class="grey hidden">Cancel</button>
+          </div>
+        </form>
+        <ul id="noteList" class="list"></ul>
+      </section>
+
+    </div>
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
